@@ -47,6 +47,44 @@ export interface CreateLeadPayload {
   message: string;
 }
 
+export type BookingStatus = 'PENDING' | 'CONFIRMED' | 'CANCELLED';
+
+export interface AvailabilitySlot {
+  startTime: string;
+  endTime: string;
+  available: boolean;
+}
+
+export interface AvailabilityResponse {
+  date: string;
+  slots: AvailabilitySlot[];
+}
+
+export interface BookingItem {
+  id: string;
+  clientName: string;
+  clientEmail: string;
+  clientPhone?: string | null;
+  serviceSlug?: string | null;
+  bookingDate: string;
+  startTime: string;
+  endTime: string;
+  notes?: string | null;
+  status: BookingStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateBookingPayload {
+  clientName: string;
+  clientEmail: string;
+  clientPhone?: string;
+  serviceSlug?: string;
+  bookingDate: string;
+  startTime: string;
+  notes?: string;
+}
+
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
 
@@ -110,6 +148,29 @@ export const leadsApi = {
   },
   updateStatus(id: string, status: LeadStatus): Promise<LeadItem> {
     return request<LeadItem>(`/leads/${id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
+  },
+};
+
+export const bookingsApi = {
+  availability(date: string): Promise<AvailabilityResponse> {
+    return request<AvailabilityResponse>(
+      `/bookings/availability?date=${encodeURIComponent(date)}`,
+    );
+  },
+  list(): Promise<BookingItem[]> {
+    return request<BookingItem[]>('/bookings');
+  },
+  create(data: CreateBookingPayload): Promise<BookingItem> {
+    return request<BookingItem>('/bookings', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  },
+  updateStatus(id: string, status: BookingStatus): Promise<BookingItem> {
+    return request<BookingItem>(`/bookings/${id}/status`, {
       method: 'PATCH',
       body: JSON.stringify({ status }),
     });

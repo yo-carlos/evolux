@@ -26,6 +26,9 @@ export default async function HomePage() {
             <a href="#servicos" className="hover:text-white">
               Serviços
             </a>
+            <Link href="/agendar" className="hover:text-white">
+              Agendar
+            </Link>
             <a href="#contato" className="hover:text-white">
               Contacto
             </a>
@@ -51,6 +54,12 @@ export default async function HomePage() {
           operações complexas em produtos digitais confiáveis.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
+          <Link
+            href="/agendar"
+            className="rounded-md bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-500"
+          >
+            Agendar sessão
+          </Link>
           <a
             href="#servicos"
             className="rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-slate-200"
@@ -63,12 +72,6 @@ export default async function HomePage() {
           >
             Falar com a Evolux
           </a>
-          <Link
-            href="/admin/services"
-            className="rounded-md border border-slate-800 px-5 py-3 text-sm font-semibold text-slate-400 hover:bg-slate-900 hover:text-white"
-          >
-            Gerenciar no CMS
-          </Link>
         </div>
       </section>
 
@@ -119,12 +122,12 @@ export default async function HomePage() {
                 </div>
                 <div className="mt-6 flex items-center justify-between border-t border-slate-800/80 pt-4 text-xs text-slate-500">
                   <span>/{service.slug}</span>
-                  <a
-                    href="#contato"
+                  <Link
+                    href={`/agendar?service=${encodeURIComponent(service.slug)}`}
                     className="font-medium text-blue-400 hover:underline"
                   >
-                    Solicitar →
-                  </a>
+                    Agendar →
+                  </Link>
                 </div>
               </article>
             ))}

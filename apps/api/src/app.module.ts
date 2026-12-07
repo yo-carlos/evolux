@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import * as path from 'path';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { BookingsModule } from './bookings/bookings.module';
 import { LeadsModule } from './leads/leads.module';
 import { ServicesModule } from './services/services.module';
 
@@ -31,6 +32,7 @@ import { ServicesModule } from './services/services.module';
     }),
     ServicesModule,
     LeadsModule,
+    BookingsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
